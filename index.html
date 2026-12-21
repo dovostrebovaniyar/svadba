@@ -9,7 +9,148 @@
 <meta property="og:title" content="Виктор и Анастасия">
 <meta property="og:description" content="Приглашаем вас на нашу свадьбу 12 июня 2027">
 <meta name="theme-color" content="#fbf5e9">
-<link rel="stylesheet" href="style.css?v=feb17ab3">
+<style>
+@font-face{font-family:Gogol;src:url(fonts/gogol.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Dudu;src:url(fonts/dudu.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2e2e2e;--red:#c42a3d;--cream:#fbf5e9;--pink:#ff7fb5;--gap:48px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream) url(img/paper.png?v=b3e32647);color:var(--ink);font:23px/1.35 Dudu,"Trebuchet MS",sans-serif;-webkit-text-stroke:.5px currentColor;letter-spacing:.02em;text-align:center;overflow-x:clip}
+img,svg{max-width:100%}
+p{margin:0 auto 20px;max-width:560px;text-wrap:balance}
+ol{list-style:none;margin:0;padding:0}
+.scr{font-family:Gogol,Dudu,cursive;font-weight:400;letter-spacing:0}
+h2{margin:var(--m,0) 0 18px;font-size:clamp(40px,12.4vw,68px);line-height:1.1;color:var(--red);-webkit-text-stroke:.8px currentColor}
+section,footer{max-width:760px;margin:0 auto var(--gap);padding:0 24px}
+section>p:last-child{margin-bottom:0}
+#guests{padding-top:40px}
+.date{margin:24px auto 0;color:var(--red);font-size:clamp(36px,10vw,50px);line-height:1.1;-webkit-text-stroke:1px currentColor}
+.line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.btn{display:inline-block;min-width:220px;min-height:54px;padding:13px 28px;border:0;border-radius:14px 18px 13px 20px;background:var(--red);color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a81f31}
+:focus-visible{outline:3px solid #2f7de0;outline-offset:3px}
+.bow{width:92px;height:78px;margin:-9px 0 22px}
+
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100svh;min-height:300px;position:relative;overflow:hidden;padding:18px 24px 13px}
+.hero h1{margin-top:auto}
+.hero>*{flex:none}
+h1{width:min(100%,680px,76svh);margin:0;line-height:0}
+h1 text{font-size:36px;fill:var(--red);stroke:var(--red);stroke-width:1.1px}
+h1 svg{overflow:visible;width:100%}
+.hero .couple{flex:0 1 560px;min-height:0;max-height:calc(112.6vw - 54px);width:100%;object-fit:contain;margin:clamp(4px,1.5svh,14px) 0}
+.hero .date{margin:0 0 auto;padding-bottom:8px;font-size:clamp(30px,min(11vw,6.5svh),56px)}
+.down{margin-bottom:auto;width:48px;height:48px}
+@keyframes pulse{50%{transform:scale(1.22);opacity:.55}}
+.down svg{display:block;animation:pulse 1.8s ease-in-out infinite;stroke:var(--red);stroke-width:4}
+
+.cal{max-width:560px;margin:-11px auto 0}
+.top{display:flex;justify-content:space-between;padding:0 9% 6px;color:var(--red);font-size:clamp(46px,14.5vw,76px);line-height:1.05;-webkit-text-stroke:.8px currentColor}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.row span{padding:9px 2px;font-size:clamp(13px,4.3vw,26px)}
+.row span+span{border-left:2px solid var(--ink)}
+.row .num,.num span{position:relative;padding:38px 0;font-size:clamp(32px,9vw,42px);line-height:1}
+.cal .day{color:var(--red);border-color:var(--ink)}
+.num .day{-webkit-text-stroke:1px currentColor}
+.num svg{position:absolute;left:50%;top:50%;width:min(108px,28vw);max-width:none;transform:translate(-50%,-47%);fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+
+.house{display:block;width:420px;margin:18px auto 30px}
+dialog{width:min(92vw,380px);padding:26px 20px;border:2px solid var(--ink);border-radius:22px 28px 20px 30px;background:var(--cream);color:inherit}
+dialog::backdrop{background:#2e2e2e99}
+h3{margin:0 0 16px;font-size:27px;font-weight:400}
+dialog a,dialog button{display:block;width:100%;margin-top:10px;padding:12px;border:2px solid var(--ink);border-radius:14px 18px 13px 20px;background:#fff;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+dialog a:hover{border-color:var(--red);color:var(--red)}
+dialog button{border-color:transparent;background:none}
+
+.way{--w:min(90px,22vw);position:relative;max-width:560px;margin:24px auto 0;padding-bottom:44px}
+.way li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--w);height:170px;align-items:center}
+.way p{margin:0;font-size:clamp(17px,5.4vw,23px);text-align:right;line-height:1.2}
+.way b{display:block;color:var(--red);font-size:36px;font-weight:400;-webkit-text-stroke:.8px currentColor}
+.way img{justify-self:start;width:min(100px,100% - 24px);height:100px;object-fit:contain;object-position:left;margin:0 24px}
+.way li:nth-child(even) p{order:2;text-align:left}
+.way li:nth-child(even) img{justify-self:end;object-position:right}
+.path{position:absolute;left:calc(50% - var(--w)/2);top:0;width:var(--w);height:850px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.end{position:absolute;left:calc(50% - 20px);top:850px;width:40px;height:38px;fill:none;stroke:var(--red);stroke-width:4;overflow:visible}
+
+.dots i{display:inline-block;width:32px;height:32px;margin:0 5px;border:2px solid #1e1e1e;border-radius:50%;background:#fff}
+.dots i:first-child{background:#1e1e1e}
+.car{width:100vw;margin:28px 0 0 calc(50% - 50vw)}
+#slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px max(20px,calc(50% - 170px))}
+#slides::-webkit-scrollbar{display:none}
+#slides>*{flex:none;width:min(76vw,340px);aspect-ratio:1;margin:0;scroll-snap-align:center;border-radius:18px 24px 16px 26px;object-fit:cover}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1e1e1e;color:#fff}
+.ph svg{height:64%;stroke:currentColor}
+.ph:nth-child(even){background:#fff;color:#1e1e1e;border:2px solid #1e1e1e}
+.nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
+.nav span{min-width:76px}
+.nav button{width:52px;height:52px;border:2px solid var(--red);border-radius:50%;background:none;color:var(--red);font:24px/1 sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+
+.contacts .btn{display:block;width:fit-content;margin:0 auto 20px}
+.contacts .btn:last-child{margin-bottom:0}
+.duo{display:grid;gap:20px}
+.wide{display:none}
+
+form{max-width:520px;margin:34px auto 0;text-align:left}
+form label:not(fieldset label),legend{display:block;padding:0;margin-bottom:12px;font-size:29px;line-height:1.2;-webkit-text-stroke:.8px currentColor}
+em{color:var(--red);font-style:normal}
+#name,textarea{display:block;width:100%;margin-bottom:28px;padding:13px 14px;border:2px solid var(--ink);border-radius:12px 15px 11px 16px;background:#fffdf8;color:inherit;font:inherit;resize:vertical}
+fieldset{margin:0 0 28px;padding:0;border:0}
+.two{position:relative;display:grid;grid-template-columns:128px 128px;justify-content:center;text-align:center}
+.two input{position:absolute;opacity:0}
+.two label{padding:12px;border-radius:18px;cursor:pointer}
+.two svg{display:block;width:84px;height:78px;margin:0 auto 8px;fill:#cfccc6;transition:fill .2s,transform .2s}
+.two label:hover svg{transform:scale(1.06)}
+#yes:checked+label svg{fill:var(--red)}#no:checked+label svg{fill:var(--ink)}
+.two :focus-visible+label{outline:3px solid #2f7de0}
+.opts label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.opts input{flex:none;appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:7px 9px 6px 10px;background:#fffdf8;cursor:pointer}
+.opts [type=radio]{border-radius:50%}
+.opts input:checked{background:var(--red);box-shadow:inset 0 0 0 4px #fffdf8}
+form .btn{width:100%}
+#status:not(:empty){margin-top:18px;padding:14px;border:2px solid var(--red);border-radius:12px;text-align:center}
+
+#timer{display:flex;justify-content:center;gap:4px;margin:12px auto 26px;font-size:clamp(14px,4.6vw,23px)}
+#timer span{flex:0 1 92px}
+#timer i{font-style:normal;font-size:clamp(22px,8vw,34px);line-height:1.1}
+#timer b{display:block;font-size:clamp(36px,10vw,50px);line-height:1.1;font-weight:400}
+.table{display:block;width:500px;margin:auto}
+.table .fill{fill:var(--cream)}
+.bl{fill:var(--pink)}
+footer{margin-bottom:0;padding-bottom:56px}
+#status{margin:0 auto}
+footer .date{font-size:clamp(40px,12.4vw,68px);-webkit-text-stroke-width:.8px}
+/* Версия для компьютера */
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+body{font-size:26px}
+p{max-width:760px}
+main{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:1240px;margin:auto;padding:0 40px}
+section{grid-column:1/-1;width:100%;max-width:none;padding:0}
+.half{grid-column:auto}
+.half h2{margin-top:0}
+.mid{align-self:center}
+h1{width:min(100%,900px,108svh)}
+.hero .couple{flex-basis:680px;max-height:none;margin-top:max(-54px,-6.4svh)}
+.cal{margin-top:0}
+.row span:not(.num span){font-size:clamp(20px,1.9vw,26px)}
+.house{width:480px}
+.path:not(.wide){display:none}
+.wide{display:block}
+.way{width:calc(100% - 88px);max-width:1080px;height:338px;padding:0}
+.path.wide{left:0;top:124px;width:100%;height:90px}
+.end{left:100%;top:152px}
+.way ol{display:grid;grid-template-columns:repeat(5,1fr);height:100%}
+.way li{display:block;position:relative;height:auto}
+.way li p,.way li:nth-child(even) p{position:absolute;left:0;right:0;bottom:168px;font-size:26px;text-align:center}
+.way li img,.way li:nth-child(even) img{position:absolute;left:calc(50% - 50px);top:238px;width:100px;margin:0;object-position:top}
+.way li:nth-child(even) p{bottom:auto;top:168px}
+.way li:nth-child(even) img{top:0;object-position:bottom}
+.duo{grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;align-items:end;font-size:24px}
+form{max-width:860px}
+#menu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+.all{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -155,7 +296,116 @@
   <p class="date scr">До встречи!</p>
 </footer>
 
-<script src="site.js?v=52558cd1"></script>
+<script>
+{
+// ===== Настройки =====
+// Адрес веб-приложения Google Apps Script, которое заносит ответы в Google Таблицу
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbwWeeuirT1vCXmsjrTdR3orYyrVzXJOoNDGbT5FHj2Y0bLsU3g3Z3mIbIZ0-mZqrWH6/exec';
+// Фото дресс-кода: положите 10 квадратных файлов в папку photos и впишите имена, например ['01.jpg', '02.jpg']
+const PHOTOS = [];
+const WEDDING = new Date('2027-06-12T16:00:00+03:00');
+const ADDRESS = 'Санкт-Петербург, улица Писарева, 3а';
+const FOOD = ['Нет', 'Не ем мясо', 'Не ем рыбу'];
+const DRINKS = ['Вино белое', 'Вино красное', 'Шампанское', 'Водка', 'Виски', 'Что-то эдакое', 'Не буду пить'];
+
+const $ = id => document.getElementById(id);
+
+// Стрелка на первом экране
+$('down').addEventListener('click', e => { e.preventDefault(); $('guests').scrollIntoView(); });
+
+// Выбор карт
+document.querySelectorAll('#maps a').forEach(a => { a.href = a.dataset.u + encodeURIComponent(ADDRESS); });
+$('openmap').addEventListener('click', () => $('maps').showModal());
+$('closemap').addEventListener('click', () => $('maps').close());
+$('maps').addEventListener('click', e => { if (e.target === $('maps') || e.target.tagName === 'A') $('maps').close(); });
+
+// Карусель
+const GOWN = '<path d="M80 36c-1-9 13-9 12-18-1-8-13-8-14 0M80 36 40 56h80ZM57 56c1 14-2 22-1 32 10 0 16-8 24-12 8 4 14 12 24 12 1-10-2-18-1-32M56 88c2 20 7 32 6 46-5 48-26 98-40 146 20 11 30 1 44 9 16 8 30 4 44-3 12-4 18 4 30-5-14-50-36-99-42-147 0-15 5-28 6-46M62 134q18 7 36 0M70 150c-2 44-12 86-19 126M88 150c4 44 12 86 21 128"/>';
+const SUIT = '<path d="M80 36c-1-9 13-9 12-18-1-8-13-8-14 0M80 36 58 54M80 36l24 18M58 54c-18 6-32 10-38 22-8 34-12 84-14 128l20 3c2-34 5-60 10-84 3 40 2 84-2 122 30 9 62 9 94 0-5-40-6-82-3-122 6 26 8 52 10 84l20-3c-2-46-6-94-14-128-6-12-22-16-37-22M58 54c0 40 10 74 22 100 13-26 23-60 24-100M58 54 44 94l14 6-8 10 30 44 30-44-8-10 14-6-12-40M80 154v94M80 68c-10-9-18-8-17 1s8 8 17-1c9-9 18-8 17 1s-8 8-17-1M42 196h22M98 196h22"/>';
+const slides = $('slides');
+slides.innerHTML = PHOTOS.length
+  ? PHOTOS.map((p, i) => `<img src="photos/${p}" alt="Пример дресс-кода ${i + 1}" loading="lazy">`).join('')
+  : Array.from({ length: 10 }, (_, i) => `<div class="ph"><svg class="line" viewBox="0 0 160 300" aria-hidden="true">${i % 4 < 2 ? GOWN : SUIT}</svg>Здесь будет фото ${i + 1}</div>`).join('');
+const items = [...slides.children];
+const current = () => {
+  const mid = slides.scrollLeft + slides.clientWidth / 2;
+  const d = items.map(s => Math.abs(s.offsetLeft - slides.offsetLeft + s.offsetWidth / 2 - mid));
+  return d.indexOf(Math.min(...d));
+};
+const show = () => {
+  const i = current();
+  $('pos').textContent = `${i + 1} из ${items.length}`;
+  $('prev').disabled = i === 0;
+  $('next').disabled = i === items.length - 1;
+};
+const go = (step, behavior = 'auto') => {
+  const s = items[Math.max(0, Math.min(items.length - 1, current() + step))];
+  slides.scrollTo({ left: s.offsetLeft - slides.offsetLeft - (slides.clientWidth - s.offsetWidth) / 2, behavior });
+};
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+slides.addEventListener('scroll', show, { passive: true });
+slides.addEventListener('keydown', e => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); go(step); }
+});
+go(1, 'instant'); // при открытии сайта по центру второе фото
+show();
+
+// Таймер
+const plural = (n, [one, few, many]) => {
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a > 1 && a < 5 && (b < 12 || b > 14) ? few : many;
+};
+const tick = () => {
+  const s = Math.max(0, Math.floor((WEDDING - Date.now()) / 1000));
+  $('timer').innerHTML = [
+    [Math.floor(s / 86400), ['день', 'дня', 'дней']],
+    [Math.floor(s / 3600) % 24, ['час', 'часа', 'часов']],
+    [Math.floor(s / 60) % 60, ['минута', 'минуты', 'минут']],
+    [s % 60, ['секунда', 'секунды', 'секунд']],
+  ].map(([n, w]) => `<span><b>${String(n).padStart(2, '0')}</b>${plural(n, w)}</span>`).join('<i>:</i>');
+};
+tick();
+setInterval(tick, 1000);
+
+// Анкета
+const options = (list, type, name) => list.map((t, i) =>
+  `<label for="${name}${i}"><input type="${type}" name="${name}" id="${name}${i}" value="${t}">${t}</label>`).join('');
+$('food').innerHTML = options(FOOD, 'radio', 'food');
+$('drinks').innerHTML = options(DRINKS, 'checkbox', 'drinks');
+const form = $('form');
+form.addEventListener('change', () => { $('menu').hidden = $('no').checked; });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(form), status = $('status'), btn = form.querySelector('.btn');
+  const yes = f.get('coming') === 'Да';
+  const body = new URLSearchParams({
+    name: f.get('name').trim(),
+    coming: f.get('coming'),
+    food: yes ? f.get('food') || '' : '',
+    drinks: yes ? f.getAll('drinks').join(', ') : '',
+    note: yes ? f.get('note').trim() : '',
+  });
+  if (!FORM_URL) {
+    status.textContent = 'Анкета ещё не подключена к таблице, ответ не отправлен.';
+    return;
+  }
+  btn.disabled = true;
+  status.textContent = 'Отправляем…';
+  try {
+    const r = await fetch(FORM_URL, { method: 'POST', body });
+    if (!r.ok || !(await r.json()).ok) throw new Error('not saved');
+    form.reset();
+    $('menu').hidden = false;
+    status.textContent = yes ? 'Спасибо! Ждём вас 12 июня.' : 'Спасибо, что ответили. Нам будет вас не хватать.';
+  } catch {
+    status.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
+  }
+  btn.disabled = false;
+});
+}
+</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else{e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
 </body>
 </html>
