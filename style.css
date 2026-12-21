@@ -108,7 +108,7 @@ footer{margin-bottom:0;padding-bottom:56px}
 #status{margin:0 auto}
 footer .date{font-size:clamp(40px,12.4vw,68px);-webkit-text-stroke-width:.8px}
 /* Версия для компьютера */
-@media(min-width:1000px){
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
 body{font-size:26px}
 p{max-width:760px}
 main{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:1240px;margin:auto;padding:0 40px}
