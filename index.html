@@ -19,17 +19,17 @@
 </svg>
 
 <header class="hero">
-  <h1><svg viewBox="0 0 400 130" role="img" aria-label="Виктор и Анастасия"><path id="arc" d="M14 122Q200 34 386 122" fill="none"/><text class="scr"><textPath href="#arc" startOffset="50%" text-anchor="middle">Виктор и Анастасия</textPath></text></svg></h1>
+  <h1><svg viewBox="0 55 400 75" role="img" aria-label="Виктор и Анастасия"><path id="arc" d="M14 122Q200 34 386 122" fill="none"/><text class="scr"><textPath href="#arc" startOffset="50%" text-anchor="middle">Виктор и Анастасия</textPath></text></svg></h1>
   <img class="couple" src="img/couple.svg" alt="Жених и невеста танцуют" width="870" height="980">
   <p class="date">12/06/2027</p>
+  <a class="down" id="down" href="#guests" aria-label="Листать дальше"><svg class="line" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-1 12 1 25 0 37M9 28c6 4 11 9 15 15 4-7 9-11 15-15"/></svg></a>
 </header>
 
 <main>
-<section>
+<section id="guests">
   <h2 class="scr">Дорогие гости</h2>
   <p>Мы счастливы разделить с вами радость неповторимого для нас дня — дня нашей свадьбы!</p>
   <p>Приглашаем присоединиться к нашему празднику и украсить его своим присутствием!</p>
-  <p class="date">12 июня 2027</p>
 </section>
 
 <section>
@@ -41,7 +41,7 @@
 </section>
 
 <section class="place">
-  <h2 class="scr">Локация свадьбы</h2>
+  <h2 class="scr" style="margin-top:-13px">Локация свадьбы</h2>
   <p>Церемония и праздничный вечер пройдут в баре «Сезоны в Парке»</p>
   <p>Санкт-Петербург, ул. Писарева, 3а</p>
   <svg class="line house" viewBox="0 0 400 270" role="img" aria-label="Рисунок здания среди деревьев">
@@ -65,7 +65,7 @@
 </section>
 
 <section class="prog">
-  <h2 class="scr">Программа</h2>
+  <h2 class="scr" style="margin-top:calc(5px - .4em)">Программа</h2>
   <div class="way">
     <svg class="path" viewBox="0 0 90 850" preserveAspectRatio="none" aria-hidden="true"><path d="M2 58C56 58 80 84 80 122 80 188 10 188 10 255 10 340 80 340 80 425 80 510 10 510 10 595 10 680 80 680 80 765 80 812 45 806 45 850"/></svg>
     <ol>
@@ -80,7 +80,7 @@
 </section>
 
 <section class="dress">
-  <h2 class="scr">Дресс-код</h2>
+  <h2 class="scr" style="margin-top:calc(1px - .1em)">Дресс-код</h2>
   <p>Мы будем рады, если у вас получится поддержать дресс-код нашей свадьбы total black. Допускается классический контраст — чёрный низ и белый верх.</p>
   <div class="dots" aria-hidden="true"><i></i><i></i></div>
   <div class="car" role="region" aria-label="Примеры дресс-кода">
@@ -90,11 +90,11 @@
 </section>
 
 <section>
-  <h2 class="scr">Подарки</h2>
+  <h2 class="scr" style="margin-top:calc(6px - .2em)">Подарки</h2>
   <p>Свои тёплые слова и пожелания приносите в сердцах, а подарки — в конверте.</p>
 </section>
-<section class="tight">
-  <h2 class="scr">Цветы</h2>
+<section>
+  <h2 class="scr" style="margin-top:calc(3px - .3em)">Цветы</h2>
   <p>Если вы планировали дарить букет — замените его на один цветок, который вам нравится. В конце вечера мы соберём один красивый букет.</p>
 </section>
 
@@ -103,14 +103,15 @@
   <h2 class="scr">Контакты</h2>
   <p>Пожалуйста, оставьте своих деток в надёжных руках на вечер торжества, так как наша программа и локация не предполагают детской зоны и аниматоров.</p>
   <p>По всем вопросам, связанным с торжеством и сюрпризами, обращайтесь к нашему ведущему</p>
-  <a class="btn" href="tel:+79111219740">Ведущий</a><small>+7 911 121 9740</small>
+  <a class="btn" href="tel:+79111219740">Ведущий</a>
   <p>Если в день мероприятия у вас возникли сложности, звоните Марии</p>
-  <a class="btn" href="tel:+79944034738">Координатор</a><small>+7 994 403 4738</small>
+  <a class="btn" href="tel:+79944034738">Координатор</a>
 </section>
 
 <section id="rsvp">
-  <h2 class="scr">Анкета гостя</h2>
+  <h2 class="scr" style="margin-top:calc(5px - .4em)">Анкета гостя</h2>
   <p>Мы очень стараемся сделать праздник незабываемым, поэтому будем рады, если вы подтвердите своё присутствие до 1 марта 2027</p>
+  <p>Желательно заполнить каждому гостю отдельно</p>
   <form id="form">
     <label for="name">Ваше имя и фамилия <em>*</em></label>
     <input id="name" name="name" autocomplete="name" required maxlength="120">
@@ -123,9 +124,9 @@
     <div id="menu">
       <fieldset><legend>Предпочтения по еде</legend><div class="opts" id="food"></div></fieldset>
       <fieldset><legend>Предпочтения по алкоголю</legend><div class="opts" id="drinks"></div></fieldset>
+      <label for="note">Другие пожелания</label>
+      <textarea id="note" name="note" rows="3" maxlength="600"></textarea>
     </div>
-    <label for="note">Другие пожелания</label>
-    <textarea id="note" name="note" rows="3" maxlength="600"></textarea>
     <button class="btn">Отправить</button>
     <p id="status" role="status"></p>
   </form>
@@ -134,7 +135,7 @@
 
 <footer>
   <svg class="bow line" aria-hidden="true"><use href="#bow"/></svg>
-  <h2 class="scr">Ждём встречи<br>с вами!</h2>
+  <h2 class="scr">Ждём вас!</h2>
   <div id="timer" role="timer" aria-label="До свадьбы осталось"></div>
   <svg class="line table" viewBox="0 0 440 270" role="img" aria-label="Накрытый праздничный стол">
     <path d="M62 150Q50 92 58 84q18-12 38 0 8 10 4 48M66 96v44M78 90v44M89 92v40M378 150q12-58 4-66-18-12-38 0-8 10-4 48M374 96v44M362 90v44M351 92v40M40 262l8-90q2-16 20-18M400 262l-8-90q-2-16-20-18"/>
@@ -147,7 +148,7 @@
     <path d="M112 112h-20q0 18 10 19t10-19M102 131v18M94 150h16M328 112h20q0 18-10 19t-10-19M338 131v18M330 150h16"/>
     <ellipse cx="176" cy="157" rx="21" ry="5"/><ellipse cx="264" cy="157" rx="21" ry="5"/>
   </svg>
-  <p class="date">Виктор и Анастасия</p>
+  <p class="date">До встречи!</p>
 </footer>
 
 <script src="site.js"></script>

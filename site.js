@@ -11,6 +11,9 @@ const DRINKS = ['Вино белое', 'Вино красное', 'Шампан�
 
 const $ = id => document.getElementById(id);
 
+// Стрелка на первом экране
+$('down').addEventListener('click', e => { e.preventDefault(); $('guests').scrollIntoView(); });
+
 // Выбор карт
 document.querySelectorAll('#maps a').forEach(a => { a.href = a.dataset.u + encodeURIComponent(ADDRESS); });
 $('openmap').addEventListener('click', () => $('maps').showModal());
@@ -36,9 +39,9 @@ const show = () => {
   $('prev').disabled = i === 0;
   $('next').disabled = i === items.length - 1;
 };
-const go = step => {
+const go = (step, behavior = 'auto') => {
   const s = items[Math.max(0, Math.min(items.length - 1, current() + step))];
-  slides.scrollTo({ left: s.offsetLeft - slides.offsetLeft - (slides.clientWidth - s.offsetWidth) / 2 });
+  slides.scrollTo({ left: s.offsetLeft - slides.offsetLeft - (slides.clientWidth - s.offsetWidth) / 2, behavior });
 };
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
@@ -47,6 +50,7 @@ slides.addEventListener('keydown', e => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (step) { e.preventDefault(); go(step); }
 });
+go(1, 'instant'); // при открытии сайта по центру второе фото
 show();
 
 // Таймер
@@ -82,7 +86,7 @@ form.addEventListener('submit', async e => {
     coming: f.get('coming'),
     food: yes ? f.get('food') || '' : '',
     drinks: yes ? f.getAll('drinks').join(', ') : '',
-    note: f.get('note').trim(),
+    note: yes ? f.get('note').trim() : '',
   });
   if (!FORM_URL) {
     status.textContent = 'Анкета ещё не подключена к таблице, ответ не отправлен.';
