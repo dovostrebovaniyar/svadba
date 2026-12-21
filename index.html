@@ -32,7 +32,7 @@
   <p>Приглашаем присоединиться к нашему празднику и украсить его своим присутствием!</p>
 </section>
 
-<section>
+<section class="half mid">
   <div class="cal">
     <div class="top scr"><span>Июнь</span><span>2027</span></div>
     <div class="row"><span>пятница</span><span class="day">суббота</span><span>воскресенье</span></div>
@@ -40,8 +40,8 @@
   </div>
 </section>
 
-<section class="place">
-  <h2 class="scr" style="margin-top:-13px">Локация свадьбы</h2>
+<section class="place half mid">
+  <h2 class="scr" style="--m:-13px">Локация свадьбы</h2>
   <p>Церемония и праздничный вечер пройдут в баре «Сезоны в Парке»</p>
   <p>Санкт-Петербург, ул. Писарева, 3а</p>
   <svg class="line house" viewBox="0 0 400 270" role="img" aria-label="Рисунок здания среди деревьев">
@@ -65,9 +65,10 @@
 </section>
 
 <section class="prog">
-  <h2 class="scr" style="margin-top:calc(5px - .4em)">Программа</h2>
+  <h2 class="scr" style="--m:calc(5px - .4em)">Программа</h2>
   <div class="way">
     <svg class="path" viewBox="0 0 90 850" preserveAspectRatio="none" aria-hidden="true"><path d="M2 58C56 58 80 84 80 122 80 188 10 188 10 255 10 340 80 340 80 425 80 510 10 510 10 595 10 680 80 680 80 765 80 812 45 806 45 850"/></svg>
+    <svg class="path wide" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 45C35 45 55 80 100 80 190 80 210 10 300 10 390 10 410 80 500 80 590 80 610 10 700 10 790 10 810 80 900 80 945 80 965 45 1000 45"/></svg>
     <ol>
       <li><p><b>16:00</b>Фуршет</p><img src="img/t1.webp" alt=""></li>
       <li><p><b>17:00</b>Церемония</p><img src="img/t2.webp" alt=""></li>
@@ -80,7 +81,7 @@
 </section>
 
 <section class="dress">
-  <h2 class="scr" style="margin-top:calc(1px - .1em)">Дресс-код</h2>
+  <h2 class="scr" style="--m:calc(1px - .1em)">Дресс-код</h2>
   <p>Мы будем рады, если у вас получится поддержать дресс-код нашей свадьбы total black. Допускается классический контраст — чёрный низ и белый верх.</p>
   <div class="dots" aria-hidden="true"><i></i><i></i></div>
   <div class="car" role="region" aria-label="Примеры дресс-кода">
@@ -89,12 +90,12 @@
   </div>
 </section>
 
-<section>
-  <h2 class="scr" style="margin-top:calc(6px - .2em)">Подарки</h2>
+<section class="half">
+  <h2 class="scr" style="--m:calc(6px - .2em)">Подарки</h2>
   <p>Свои тёплые слова и пожелания приносите в сердцах, а подарки — в конверте.</p>
 </section>
-<section>
-  <h2 class="scr" style="margin-top:calc(3px - .3em)">Цветы</h2>
+<section class="half">
+  <h2 class="scr" style="--m:calc(3px - .3em)">Цветы</h2>
   <p>Если вы планировали дарить букет — замените его на один цветок, который вам нравится. В конце вечера мы соберём один красивый букет.</p>
 </section>
 
@@ -102,14 +103,17 @@
   <svg class="bow line" aria-hidden="true"><use href="#bow"/></svg>
   <h2 class="scr">Контакты</h2>
   <p>Пожалуйста, оставьте своих деток в надёжных руках на вечер торжества, так как наша программа и локация не предполагают детской зоны и аниматоров.</p>
+  <div class="duo"><div>
   <p>По всем вопросам, связанным с торжеством и сюрпризами, обращайтесь к нашему ведущему</p>
   <a class="btn" href="tel:+79111219740">Ведущий</a>
+  </div><div>
   <p>Если в день мероприятия у вас возникли сложности, звоните Марии</p>
   <a class="btn" href="tel:+79944034738">Координатор</a>
+  </div></div>
 </section>
 
 <section id="rsvp">
-  <h2 class="scr" style="margin-top:calc(5px - .4em)">Анкета гостя</h2>
+  <h2 class="scr" style="--m:calc(5px - .4em)">Анкета гостя</h2>
   <p>Мы очень стараемся сделать праздник незабываемым, поэтому будем рады, если вы подтвердите своё присутствие до 1 марта 2027</p>
   <p>Желательно заполнить каждому гостю отдельно</p>
   <form id="form">
@@ -124,8 +128,8 @@
     <div id="menu">
       <fieldset><legend>Предпочтения по еде</legend><div class="opts" id="food"></div></fieldset>
       <fieldset><legend>Предпочтения по алкоголю</legend><div class="opts" id="drinks"></div></fieldset>
-      <label for="note">Другие пожелания</label>
-      <textarea id="note" name="note" rows="3" maxlength="600"></textarea>
+      <div class="all"><label for="note">Другие пожелания</label>
+      <textarea id="note" name="note" rows="3" maxlength="600"></textarea></div>
     </div>
     <button class="btn">Отправить</button>
     <p id="status" role="status"></p>
@@ -148,7 +152,7 @@
     <path d="M112 112h-20q0 18 10 19t10-19M102 131v18M94 150h16M328 112h20q0 18-10 19t-10-19M338 131v18M330 150h16"/>
     <ellipse cx="176" cy="157" rx="21" ry="5"/><ellipse cx="264" cy="157" rx="21" ry="5"/>
   </svg>
-  <p class="date">До встречи!</p>
+  <p class="date scr">До встречи!</p>
 </footer>
 
 <script src="site.js"></script>
