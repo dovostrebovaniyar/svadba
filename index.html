@@ -9,7 +9,7 @@
 <meta property="og:title" content="Виктор и Анастасия">
 <meta property="og:description" content="Приглашаем вас на нашу свадьбу 12 июня 2027">
 <meta name="theme-color" content="#fbf5e9">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=feb17ab3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,7 +20,7 @@
 
 <header class="hero">
   <h1><svg viewBox="0 55 400 75" role="img" aria-label="Виктор и Анастасия"><path id="arc" d="M14 122Q200 34 386 122" fill="none"/><text class="scr"><textPath href="#arc" startOffset="50%" text-anchor="middle">Виктор и Анастасия</textPath></text></svg></h1>
-  <img class="couple" src="img/couple.svg" alt="Жених и невеста танцуют" width="870" height="980">
+  <img class="couple" src="img/couple.svg?v=f23167b0" alt="Жених и невеста танцуют" width="870" height="980">
   <p class="date">12/06/2027</p>
   <a class="down" id="down" href="#guests" aria-label="Листать дальше"><svg class="line" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-1 12 1 25 0 37M9 28c6 4 11 9 15 15 4-7 9-11 15-15"/></svg></a>
 </header>
@@ -70,11 +70,11 @@
     <svg class="path" viewBox="0 0 90 850" preserveAspectRatio="none" aria-hidden="true"><path d="M2 58C56 58 80 84 80 122 80 188 10 188 10 255 10 340 80 340 80 425 80 510 10 510 10 595 10 680 80 680 80 765 80 812 45 806 45 850"/></svg>
     <svg class="path wide" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 45C35 45 55 80 100 80 190 80 210 10 300 10 390 10 410 80 500 80 590 80 610 10 700 10 790 10 810 80 900 80 945 80 965 45 1000 45"/></svg>
     <ol>
-      <li><p><b>16:00</b>Фуршет</p><img src="img/t1.webp" alt=""></li>
-      <li><p><b>17:00</b>Церемония</p><img src="img/t2.webp" alt=""></li>
-      <li><p><b>17:20</b>Фотосессия</p><img src="img/t3.webp" alt=""></li>
-      <li><p><b>17:40</b>Посадка<br>за столы</p><img src="img/t4.webp" alt=""></li>
-      <li><p><b>21:00</b>Танцы</p><img src="img/t5.webp" alt=""></li>
+      <li><p><b>16:00</b>Фуршет</p><img src="img/t1.webp?v=df49b655" alt=""></li>
+      <li><p><b>17:00</b>Церемония</p><img src="img/t2.webp?v=8f879497" alt=""></li>
+      <li><p><b>17:20</b>Фотосессия</p><img src="img/t3.webp?v=0a81f279" alt=""></li>
+      <li><p><b>17:40</b>Посадка<br>за столы</p><img src="img/t4.webp?v=e6bf8e2d" alt=""></li>
+      <li><p><b>21:00</b>Танцы</p><img src="img/t5.webp?v=c3e33ec7" alt=""></li>
     </ol>
     <svg class="end" aria-hidden="true"><use href="#heart"/></svg>
   </div>
@@ -155,7 +155,7 @@
   <p class="date scr">До встречи!</p>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=52558cd1"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else{e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
 </body>
 </html>
