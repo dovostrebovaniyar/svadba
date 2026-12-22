@@ -22,14 +22,13 @@ ol{list-style:none;margin:0;padding:0}
 .scr{font-family:Gogol,Dudu,cursive;font-weight:400;letter-spacing:0}
 h2{margin:var(--m,0) 0 18px;font-size:clamp(40px,12.4vw,68px);line-height:1.1;color:var(--red);-webkit-text-stroke:.8px currentColor}
 section,footer{max-width:760px;margin:0 auto var(--gap);padding:0 24px}
-section>p:last-child{margin-bottom:0}
+section>p:last-child,p:has(+.pic){margin-bottom:0}
 #guests{padding-top:40px}
 .date{margin:24px auto 0;color:var(--red);font-size:clamp(36px,10vw,50px);line-height:1.1;-webkit-text-stroke:1px currentColor}
 .line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 .btn{display:inline-block;min-width:220px;min-height:54px;padding:13px 28px;border:0;border-radius:14px 18px 13px 20px;background:var(--red);color:#fff;font:inherit;text-decoration:none;cursor:pointer}
 .btn:hover{background:#a81f31}
 :focus-visible{outline:3px solid #2f7de0;outline-offset:3px}
-.bow{width:92px;height:78px;margin:-9px 0 22px}
 
 .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100svh;min-height:300px;position:relative;overflow:hidden;padding:18px 24px 13px}
 .hero h1{margin-top:auto}
@@ -51,9 +50,11 @@ h1 svg{overflow:visible;width:100%}
 .row .num,.num span{position:relative;padding:38px 0;font-size:clamp(32px,9vw,42px);line-height:1}
 .cal .day{color:var(--red);border-color:var(--ink)}
 .num .day{-webkit-text-stroke:1px currentColor}
-.num svg{position:absolute;left:50%;top:50%;width:min(108px,28vw);max-width:none;transform:translate(-50%,-47%);fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.num svg{position:absolute;left:50%;top:50%;width:min(108px,28vw);max-width:none;transform:translate(-50%,-47%);fill:var(--red)}
 
-.house{display:block;width:420px;margin:18px auto 30px}
+.pic{display:block;width:170px;height:auto;margin:26px auto 0}
+.big{width:auto;height:136px}
+.house{display:block;width:500px;height:auto;margin:18px auto 30px}
 dialog{width:min(92vw,380px);padding:26px 20px;border:2px solid var(--ink);border-radius:22px 28px 20px 30px;background:var(--cream);color:inherit}
 dialog::backdrop{background:#2e2e2e99}
 h3{margin:0 0 16px;font-size:27px;font-weight:400}
@@ -68,8 +69,8 @@ dialog button{border-color:transparent;background:none}
 .way img{justify-self:start;width:min(100px,100% - 24px);height:100px;object-fit:contain;object-position:left;margin:0 24px}
 .way li:nth-child(even) p{order:2;text-align:left}
 .way li:nth-child(even) img{justify-self:end;object-position:right}
-.path{position:absolute;left:calc(50% - var(--w)/2);top:0;width:var(--w);height:850px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
-.end{position:absolute;left:calc(50% - 20px);top:850px;width:40px;height:38px;fill:none;stroke:var(--red);stroke-width:4;overflow:visible}
+.path{position:absolute;left:calc(50% - var(--w)/2);top:0;width:var(--w);height:850px;fill:var(--red);overflow:visible}
+.end{position:absolute;left:calc(50% - 20px);top:850px;width:40px;height:38px;fill:var(--red);overflow:visible}
 
 .dots i{display:inline-block;width:32px;height:32px;margin:0 5px;border:2px solid #1e1e1e;border-radius:50%;background:#fff}
 .dots i:first-child{background:#1e1e1e}
@@ -83,7 +84,6 @@ dialog button{border-color:transparent;background:none}
 .nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
 .nav span{min-width:76px}
 .nav button{width:52px;height:52px;border:2px solid var(--red);border-radius:50%;background:none;color:var(--red);font:24px/1 sans-serif;cursor:pointer}
-.nav button:disabled{opacity:.3;cursor:default}
 
 .contacts .btn{display:block;width:fit-content;margin:0 auto 20px}
 .contacts .btn:last-child{margin-bottom:0}
@@ -113,26 +113,25 @@ form .btn{width:100%}
 #timer span{flex:0 1 92px}
 #timer i{font-style:normal;font-size:clamp(22px,8vw,34px);line-height:1.1}
 #timer b{display:block;font-size:clamp(36px,10vw,50px);line-height:1.1;font-weight:400}
-.table{display:block;width:500px;margin:auto}
-.table .fill{fill:var(--cream)}
-.bl{fill:var(--pink)}
+.table{display:block;width:500px;height:auto;margin:auto}
 footer{margin-bottom:0;padding-bottom:56px}
 #status{margin:0 auto}
 footer .date{font-size:clamp(40px,12.4vw,68px);-webkit-text-stroke-width:.8px}
 /* Версия для компьютера */
 @media(min-width:1000px) and (hover:hover) and (pointer:fine){
+:root{--gap:92px}
 body{font-size:26px}
 p{max-width:760px}
 main{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:1240px;margin:auto;padding:0 40px}
 section{grid-column:1/-1;width:100%;max-width:none;padding:0}
 .half{grid-column:auto}
 .half h2{margin-top:0}
-.mid{align-self:center}
 h1{width:min(100%,900px,108svh)}
 .hero .couple{flex-basis:680px;max-height:none;margin-top:max(-54px,-6.4svh)}
-.cal{margin-top:0}
+.cal{max-width:640px}
+.top{display:grid;grid-template-columns:1fr 1fr;padding:0 0 6px}
 .row span:not(.num span){font-size:clamp(20px,1.9vw,26px)}
-.house{width:480px}
+.house{width:640px}
 .path:not(.wide){display:none}
 .wide{display:block}
 .way{width:calc(100% - 88px);max-width:1080px;height:338px;padding:0}
@@ -154,14 +153,12 @@ form{max-width:860px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="flower" viewBox="0 0 100 100"><path d="M50 40C38 28 36 4 51 4s16 22 6 34c10-14 33-21 38-7s-15 21-31 20c17 3 31 20 21 30s-25-6-29-20c1 17-10 38-23 32s-5-26 8-36C27 67 5 68 4 53s23-15 37-9C27 36 15 18 26 10s23 14 24 30Z"/></symbol>
-  <symbol id="bow" viewBox="0 0 120 100"><path d="M54 36C38 14 12 8 10 22s20 28 44 22M66 36c16-22 42-28 44-14s-20 28-44 22M54 36q6-5 12 0 3 6 0 10-6 4-12 0-3-5 0-10ZM55 47C48 66 38 80 24 92l16-1 6 8c10-16 14-32 15-50M65 47c7 19 17 33 31 45l-16-1-6 8C64 83 60 67 59 49M18 22c10 0 22 6 32 15M102 22c-10 0-22 6-32 15"/></symbol>
   <symbol id="heart" viewBox="0 0 60 56"><path d="M30 52C8 36 3 25 5 15 8 3 24 2 30 15 37 1 54 4 56 17 57 28 48 39 30 52Z"/></symbol>
 </svg>
 
 <header class="hero">
   <h1><svg viewBox="0 55 400 75" role="img" aria-label="Виктор и Анастасия"><path id="arc" d="M14 122Q200 34 386 122" fill="none"/><text class="scr"><textPath href="#arc" startOffset="50%" text-anchor="middle">Виктор и Анастасия</textPath></text></svg></h1>
-  <img class="couple" src="img/couple.svg?v=f23167b0" alt="Жених и невеста танцуют" width="870" height="980">
+  <img class="couple" src="img/couple.svg?v=2be88b96" alt="Жених и невеста танцуют" width="870" height="980">
   <p class="date">12/06/2027</p>
   <a class="down" id="down" href="#guests" aria-label="Листать дальше"><svg class="line" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-1 12 1 25 0 37M9 28c6 4 11 9 15 15 4-7 9-11 15-15"/></svg></a>
 </header>
@@ -173,27 +170,19 @@ form{max-width:860px}
   <p>Приглашаем присоединиться к нашему празднику и украсить его своим присутствием!</p>
 </section>
 
-<section class="half mid">
+<section>
   <div class="cal">
     <div class="top scr"><span>Июнь</span><span>2027</span></div>
     <div class="row"><span>пятница</span><span class="day">суббота</span><span>воскресенье</span></div>
-    <div class="row num"><span>11</span><span class="day">12<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 103C22 74 6 52 9 31 13 6 45 3 59 29 74 2 108 7 111 34 113 56 94 79 57 104M62 99C30 75 11 54 13 33 17 12 44 9 58 33"/></svg></span><span>13</span></div>
+    <div class="row num"><span>11</span><span class="day">12<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60.9 22.4L60.4 21.2L59.9 19.7L59.1 17.8L58.3 15.6L57.1 13.5L55.8 11.5L54.3 9.6L52.6 8.1L50.7 6.9L48.6 5.7L46.4 4.7L44.1 3.9L41.6 3.2L39.1 2.8L36.6 2.7L34.1 2.8L31.7 3.3L29.1 4.0L26.5 5.0L24.0 6.1L21.5 7.5L19.1 9.1L16.9 10.8L15.0 12.6L13.3 14.6L11.7 16.9L10.3 19.3L9.1 21.9L8.2 24.6L7.5 27.4L7.0 30.3L6.9 33.2L7.2 36.2L7.7 39.1L8.6 42.1L9.6 45.2L10.9 48.2L12.3 51.2L13.8 54.1L15.4 57.0L17.3 59.8L19.3 62.6L21.4 65.3L23.7 67.9L26.1 70.5L28.7 73.1L31.3 75.7L34.0 78.4L37.0 81.3L40.5 84.5L44.2 87.9L47.9 91.3L51.5 94.6L54.8 97.5L57.7 99.7L59.9 101.3L60.8 100.4L59.0 98.3L56.6 95.6L53.5 92.4L50.1 89.1L46.4 85.5L42.9 82.0L39.6 78.6L36.8 75.6L34.3 72.8L31.8 70.1L29.5 67.5L27.3 64.9L25.2 62.3L23.3 59.7L21.6 57.0L20.0 54.4L18.5 51.6L17.1 48.8L15.9 46.0L14.8 43.2L13.8 40.5L13.1 37.9L12.6 35.4L12.4 33.1L12.5 30.8L12.8 28.4L13.3 26.1L14.0 23.8L15.0 21.6L16.1 19.5L17.3 17.5L18.6 15.8L20.1 14.2L21.8 12.7L23.8 11.3L26.0 9.9L28.2 8.8L30.5 7.8L32.7 7.0L34.7 6.6L36.7 6.3L38.8 6.4L41.0 6.6L43.1 7.1L45.3 7.8L47.3 8.6L49.1 9.5L50.7 10.5L52.1 11.7L53.4 13.3L54.7 15.1L55.9 17.0L57.1 18.8L58.2 20.5L59.1 22.0L59.8 23.0Z"/><path d="M59.3 24.9L60.0 23.7L60.9 22.1L61.9 20.2L63.1 18.1L64.1 15.9L65.4 13.8L66.7 12.0L68.2 10.6L69.9 9.4L71.9 8.4L74.2 7.4L76.5 6.7L78.9 6.1L81.3 5.8L83.6 5.8L85.7 6.0L87.8 6.5L89.9 7.3L92.1 8.4L94.2 9.7L96.3 11.1L98.2 12.7L99.9 14.4L101.3 16.0L102.6 17.8L103.9 19.7L105.0 21.8L106.0 24.0L106.8 26.3L107.4 28.5L107.8 30.8L107.9 33.0L107.7 35.2L107.3 37.6L106.6 40.1L105.7 42.7L104.5 45.4L103.2 48.1L101.7 50.9L100.0 53.6L98.3 56.2L96.4 58.8L94.4 61.4L92.2 64.0L89.9 66.7L87.5 69.3L85.1 72.0L82.5 74.9L79.5 78.0L76.0 81.4L72.2 85.1L68.3 88.8L64.5 92.2L61.2 95.4L58.7 98.1L56.9 100.2L57.8 101.1L60.0 99.5L63.0 97.4L66.6 94.5L70.4 91.2L74.5 87.7L78.6 84.2L82.3 80.9L85.5 77.9L88.3 75.1L90.9 72.5L93.5 69.9L95.9 67.4L98.3 64.7L100.5 62.1L102.7 59.3L104.6 56.5L106.4 53.6L108.1 50.7L109.6 47.7L110.9 44.7L111.9 41.7L112.6 38.7L113.1 35.8L113.2 32.9L113.0 30.1L112.4 27.3L111.5 24.6L110.5 22.1L109.2 19.6L107.8 17.3L106.3 15.1L104.7 13.1L102.9 11.3L100.9 9.5L98.6 7.9L96.3 6.4L93.8 5.1L91.3 4.0L88.7 3.2L86.2 2.7L83.7 2.5L81.0 2.6L78.3 3.1L75.7 3.8L73.1 4.7L70.7 5.7L68.4 7.0L66.4 8.4L64.6 10.1L63.0 12.2L61.6 14.5L60.4 16.9L59.6 19.2L59.0 21.3L58.5 23.1L58.0 24.3Z"/></svg></span><span>13</span></div>
   </div>
 </section>
 
-<section class="place half mid">
+<section class="place">
   <h2 class="scr" style="--m:-13px">Локация свадьбы</h2>
   <p>Церемония и праздничный вечер пройдут в баре «Сезоны в Парке»</p>
   <p>Санкт-Петербург, ул. Писарева, 3а</p>
-  <svg class="line house" viewBox="0 0 400 270" role="img" aria-label="Рисунок здания среди деревьев">
-    <path d="M8 246q190-7 384 0M96 244V126M304 126v118M82 126h236l-22-34H104ZM150 92l50-46 50 46ZM200 46V14q16-7 30 2-14 8-30 6M96 138h208"/>
-    <circle cx="200" cy="75" r="9"/><path d="M200 66v18M191 75h18"/>
-    <path d="M172 244v-58q0-30 28-30t28 30v58M200 157v87M172 190h56M162 246v-8h76v8"/><circle cx="194" cy="214" r="2"/><circle cx="206" cy="214" r="2"/>
-    <path d="M112 212v-34q0-16 17-16t17 16v34ZM129 162v50M112 186h34M254 212v-34q0-16 17-16t17 16v34ZM271 162v50M254 186h34M108 212h42M250 212h42"/>
-    <path d="M44 245v-60M44 214l-12-14M44 204l10-12M44 188C18 192 8 172 20 158 10 140 26 120 42 128 58 114 78 132 70 150 86 166 72 190 44 188ZM356 245v-60M356 214l12-14M356 204l-10-12M356 188c26 4 36-16 24-30 10-18-6-38-22-30-16-14-36 4-28 22-16 16-2 40 26 38Z"/>
-    <path d="M100 244q-2-16 12-15 8-12 20-3 16-1 14 18M254 244q-2-19 14-18 12-9 20 3 14-1 12 15"/>
-    <path d="M164 152c4-26 24-36 36-36s32 10 36 36" stroke-dasharray="1 9" stroke-width="6"/>
-  </svg>
+  <img class="house" src="img/house.svg?v=ab8abf13" alt="Рисунок бара в парке: вывеска «Сезоны в Парке», полосатый навес и гирлянда между деревьями" width="964" height="488" loading="lazy">
   <button class="btn" id="openmap" type="button">Открыть карту</button>
   <dialog id="maps" aria-labelledby="mapt">
     <h3 id="mapt">В каких картах открыть?</h3>
@@ -208,8 +197,8 @@ form{max-width:860px}
 <section class="prog">
   <h2 class="scr" style="--m:calc(5px - .4em)">Программа</h2>
   <div class="way">
-    <svg class="path" viewBox="0 0 90 850" preserveAspectRatio="none" aria-hidden="true"><path d="M2 58C56 58 80 84 80 122 80 188 10 188 10 255 10 340 80 340 80 425 80 510 10 510 10 595 10 680 80 680 80 765 80 812 45 806 45 850"/></svg>
-    <svg class="path wide" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 45C35 45 55 80 100 80 190 80 210 10 300 10 390 10 410 80 500 80 590 80 610 10 700 10 790 10 810 80 900 80 945 80 965 45 1000 45"/></svg>
+    <svg class="path" viewBox="0 0 90 850" preserveAspectRatio="none" aria-hidden="true"><path d="M3.4 58.8L9.0 59.5L14.0 60.3L18.8 61.0L23.3 61.6L27.6 62.2L31.6 62.7L35.6 63.3L39.4 64.1L43.1 65.2L46.6 66.5L50.0 68.2L53.2 70.1L56.2 72.3L59.0 74.5L61.5 76.8L63.8 79.1L65.8 81.3L67.6 83.6L69.1 85.8L70.4 88.1L71.5 90.6L72.5 93.2L73.3 96.0L74.1 99.2L74.8 102.5L75.4 106.2L76.0 109.9L76.4 113.8L76.8 117.6L77.0 121.3L77.0 127.3L76.4 132.6L75.2 137.7L73.5 142.8L71.5 148.0L69.1 153.2L66.7 158.1L64.2 162.6L61.6 166.7L59.1 170.3L56.4 173.6L53.6 176.9L50.6 180.3L47.4 183.9L44.0 187.7L40.5 191.6L36.9 195.5L33.4 199.1L30.0 202.6L26.9 206.0L24.0 209.5L21.4 213.3L19.1 217.5L17.1 222.3L15.4 227.5L13.8 232.9L12.3 238.5L10.9 244.0L9.7 249.7L9.0 255.7L8.8 263.7L9.5 271.9L10.8 279.7L12.5 286.6L14.3 292.5L16.1 297.8L17.9 302.8L20.0 307.9L22.3 313.2L25.1 318.5L28.3 323.5L31.8 328.0L35.6 332.0L39.3 335.7L43.0 339.3L46.5 343.2L49.7 347.5L52.8 352.2L55.8 357.1L58.8 361.9L61.8 366.6L64.8 371.3L67.9 376.1L70.8 381.5L73.4 387.7L75.6 394.7L77.0 402.0L77.9 409.4L78.2 416.7L78.3 424.5L78.4 433.0L78.3 441.5L77.7 449.3L76.5 456.0L74.7 461.7L72.3 467.0L69.5 472.3L66.5 477.8L63.4 483.4L60.4 488.7L57.4 493.5L54.4 497.8L51.3 501.6L48.0 505.4L44.3 509.3L40.5 513.5L36.5 518.2L32.5 523.0L28.8 527.8L25.3 532.4L22.3 536.8L19.6 541.3L17.3 546.1L15.2 551.6L13.2 557.8L11.3 564.5L9.4 571.5L7.9 578.4L7.0 585.4L7.1 593.1L7.9 601.6L9.3 610.0L10.7 617.7L12.2 624.4L13.9 630.3L15.7 636.0L17.9 641.8L20.6 647.6L23.8 653.5L27.3 659.0L31.1 664.0L34.8 668.5L38.4 672.5L41.8 676.5L45.0 680.6L48.0 685.1L51.1 689.9L54.2 694.9L57.4 699.8L60.6 704.4L63.8 708.9L66.9 713.5L69.6 718.4L71.9 724.1L73.6 730.4L74.8 737.3L75.6 744.2L76.1 750.9L76.6 757.9L77.1 765.7L77.2 770.3L77.1 774.8L76.7 778.9L76.1 782.7L75.2 786.1L74.2 789.2L72.9 791.9L71.6 794.5L70.1 796.8L68.5 799.0L66.8 801.3L65.2 803.5L63.5 805.8L61.8 808.3L60.2 810.8L58.6 813.4L57.2 816.0L55.7 818.7L54.4 821.5L53.1 824.2L51.8 827.0L50.6 829.7L49.5 832.6L48.3 835.5L47.2 838.6L46.1 842.1L45.2 846.0L44.3 850.4L44.1 855.3L44.6 860.7L46.7 860.8L47.9 855.7L49.0 851.1L49.8 847.0L50.7 843.4L51.7 840.1L52.8 837.1L53.8 834.3L54.9 831.5L56.1 828.8L57.2 826.1L58.4 823.4L59.7 820.7L61.0 818.0L62.3 815.4L63.7 812.9L65.2 810.4L66.7 808.1L68.3 805.7L69.9 803.4L71.5 801.1L73.0 798.7L74.6 796.2L76.0 793.4L77.2 790.3L78.3 787.0L79.1 783.3L79.6 779.2L79.9 774.9L79.9 770.3L79.7 765.6L79.1 757.7L78.5 750.7L78.0 743.9L77.3 736.9L76.2 729.9L74.5 723.2L72.3 717.2L69.6 711.9L66.6 707.1L63.5 702.5L60.5 697.8L57.5 692.8L54.6 687.8L51.7 682.8L48.6 678.0L45.4 673.6L42.0 669.5L38.4 665.4L34.8 661.1L31.2 656.3L27.9 651.1L24.8 645.5L22.1 639.9L19.8 634.5L17.9 629.1L16.1 623.4L14.4 616.9L12.7 609.4L11.1 601.2L10.0 592.9L9.8 585.5L10.5 578.8L11.9 572.0L13.6 565.2L15.5 558.5L17.5 552.4L19.6 547.2L22.0 542.6L24.6 538.4L27.7 534.1L31.2 529.7L35.1 525.1L39.2 520.5L43.2 516.1L47.2 512.0L51.0 508.2L54.5 504.5L57.9 500.5L61.2 496.0L64.4 491.0L67.5 485.7L70.6 480.1L73.7 474.6L76.6 469.1L79.0 463.3L80.9 457.0L82.0 449.7L82.3 441.6L82.2 433.0L81.8 424.4L81.4 416.6L80.8 409.1L79.8 401.6L78.1 394.0L75.8 386.9L73.0 380.5L70.0 374.9L66.9 369.9L63.9 365.3L61.0 360.5L58.2 355.6L55.3 350.6L52.3 345.7L49.0 341.1L45.5 337.0L41.9 333.1L38.3 329.4L34.9 325.4L31.7 321.1L28.9 316.3L26.4 311.3L24.2 306.2L22.3 301.2L20.5 296.2L18.8 291.1L17.0 285.3L15.4 278.7L14.0 271.3L13.1 263.5L13.1 255.9L13.6 250.2L14.5 244.8L15.7 239.3L17.0 233.8L18.4 228.4L19.9 223.3L21.7 218.7L23.7 214.7L26.1 211.1L28.8 207.7L31.8 204.3L35.2 200.8L38.7 197.1L42.3 193.3L45.9 189.4L49.3 185.6L52.6 182.1L55.7 178.7L58.6 175.5L61.4 172.1L64.2 168.5L67.0 164.4L69.8 159.8L72.5 154.8L75.0 149.6L77.3 144.3L79.3 138.9L80.7 133.4L81.5 127.6L81.7 121.2L81.5 117.2L81.1 113.3L80.7 109.3L80.1 105.4L79.4 101.7L78.7 98.1L77.8 94.8L76.8 91.7L75.7 88.8L74.4 86.0L72.9 83.4L71.1 81.0L69.1 78.5L66.9 76.1L64.3 73.8L61.6 71.4L58.5 69.1L55.2 66.9L51.7 65.0L47.9 63.3L44.1 62.0L40.1 61.0L36.1 60.3L32.0 59.8L27.9 59.4L23.6 58.9L19.2 58.4L14.4 57.7L9.1 57.4L3.5 57.7Z"/></svg>
+    <svg class="path wide" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.6 46.0L2.8 46.5L6.0 47.2L9.0 47.7L12.1 48.4L15.1 49.2L18.1 50.2L21.2 51.3L24.4 52.5L27.6 53.8L30.8 55.1L34.1 56.4L37.5 57.8L40.9 59.1L44.2 60.6L47.5 62.1L50.7 63.6L53.9 65.3L56.9 67.1L59.9 68.9L62.9 70.8L65.8 72.7L68.9 74.5L72.0 76.3L75.3 77.9L78.9 79.2L82.7 80.3L86.7 81.1L91.0 81.6L95.4 81.8L99.9 81.9L108.4 81.7L116.1 81.6L123.5 81.3L130.9 80.4L138.5 78.6L146.2 76.1L153.8 73.1L160.9 70.0L167.5 67.0L173.5 64.1L179.2 61.3L184.8 58.4L190.4 55.1L196.2 51.5L202.1 47.6L208.0 43.6L213.5 39.8L218.7 36.4L223.7 33.4L228.5 30.6L233.7 27.9L239.5 25.1L245.9 22.1L252.8 19.1L260.0 16.3L267.3 14.0L274.6 12.4L282.3 11.5L290.7 11.0L300.2 10.5L309.9 10.1L319.0 10.2L327.0 11.1L333.9 12.9L340.2 15.4L346.3 18.2L352.4 21.0L358.6 23.8L364.7 26.4L370.5 29.2L375.9 32.2L381.0 35.7L386.0 39.5L391.2 43.6L396.8 47.6L402.8 51.3L409.3 54.6L415.9 57.6L422.4 60.5L428.7 63.5L434.7 66.7L440.7 70.0L447.0 73.3L453.7 76.1L460.9 78.4L468.5 79.9L476.3 81.0L483.8 81.8L491.2 82.7L498.8 83.5L507.1 83.6L515.7 82.7L524.2 80.8L532.3 78.4L539.8 75.9L546.7 73.5L553.2 71.2L559.7 68.7L566.2 65.9L572.9 62.6L579.5 58.9L585.9 55.0L591.9 51.2L597.4 47.7L602.4 44.5L607.2 41.5L612.2 38.6L617.5 35.6L623.1 32.4L629.0 29.1L634.9 25.7L640.8 22.7L646.5 20.2L652.3 18.3L658.6 16.8L665.8 15.5L673.9 14.1L682.8 12.7L692.1 11.6L701.2 11.1L709.8 11.8L717.8 13.3L725.6 15.1L733.3 16.9L740.8 18.7L747.6 20.5L753.7 22.6L759.0 25.1L764.1 28.2L769.2 31.6L774.6 35.2L780.3 38.6L786.4 41.7L792.5 44.5L798.4 47.2L804.2 50.1L809.7 53.2L815.3 56.6L821.1 60.1L827.4 63.4L834.1 66.4L841.2 68.9L848.2 70.9L855.1 72.8L861.7 74.7L868.1 76.7L874.9 78.7L882.3 80.4L890.7 81.2L899.8 81.1L904.3 80.7L908.6 80.0L912.6 79.3L916.3 78.5L919.9 77.6L923.4 76.7L926.8 75.7L930.2 74.6L933.6 73.5L937.1 72.2L940.7 70.7L944.3 69.1L948.0 67.4L951.7 65.5L955.3 63.6L958.8 61.7L962.3 59.9L965.7 58.1L968.9 56.5L972.1 55.0L975.2 53.8L978.3 52.8L981.5 51.9L984.7 51.3L988.1 50.8L991.6 50.5L995.3 50.2L999.1 50.1L1003.1 49.7L1007.3 49.2L1007.3 47.6L1003.1 47.1L999.0 46.8L995.1 47.1L991.3 47.5L987.7 48.0L984.2 48.6L980.9 49.4L977.6 50.3L974.4 51.5L971.1 52.8L967.9 54.3L964.5 55.9L961.1 57.6L957.6 59.4L954.0 61.2L950.4 62.9L946.7 64.6L943.0 66.1L939.4 67.5L935.9 68.7L932.4 69.8L929.0 70.8L925.7 71.6L922.3 72.4L918.9 73.2L915.4 74.0L911.7 74.7L907.8 75.4L903.8 76.0L899.5 76.4L890.9 76.7L882.9 76.1L875.8 74.9L869.1 73.2L862.5 71.5L855.8 70.0L848.9 68.3L841.9 66.5L835.0 64.1L828.5 61.2L822.5 57.8L816.9 54.1L811.4 50.4L805.9 47.0L800.2 43.8L794.3 40.7L788.4 37.7L782.6 34.5L777.1 31.2L771.8 27.7L766.6 24.2L761.1 21.1L755.2 18.6L748.7 16.6L741.6 15.1L734.0 13.8L726.2 12.3L718.3 10.7L710.1 9.4L701.3 8.7L691.9 8.9L682.5 9.7L673.4 10.7L665.2 11.7L657.8 12.7L651.2 14.0L644.9 15.9L638.7 18.4L632.7 21.6L626.7 25.0L620.8 28.6L615.3 32.0L610.2 35.3L605.3 38.4L600.6 41.7L595.6 45.1L590.3 48.9L584.5 52.9L578.3 56.8L571.7 60.4L565.1 63.5L558.6 66.1L552.2 68.2L545.6 70.3L538.7 72.3L531.2 74.4L523.2 76.4L514.9 78.0L506.9 78.8L499.1 78.8L491.5 78.3L484.2 77.7L476.6 77.2L469.0 76.6L461.6 75.4L454.6 73.6L448.0 71.0L441.9 67.9L435.9 64.5L429.9 61.2L423.6 57.9L417.2 54.8L410.9 51.5L404.8 48.0L399.2 44.2L393.9 40.1L388.9 35.9L383.8 31.9L378.4 28.2L372.6 25.0L366.5 22.3L360.2 19.8L353.9 17.4L347.7 14.9L341.4 12.3L334.7 10.1L327.4 8.5L319.1 7.7L309.9 7.7L300.1 7.9L290.6 8.0L282.1 8.2L274.1 8.7L266.3 9.9L258.6 12.0L251.0 14.8L243.9 17.8L237.4 20.9L231.6 23.8L226.4 26.8L221.5 29.8L216.6 33.2L211.5 36.9L206.1 41.0L200.5 45.2L194.8 49.3L189.1 53.0L183.6 56.2L178.1 59.1L172.4 61.8L166.4 64.4L159.7 67.2L152.5 69.9L145.0 72.5L137.5 74.5L130.2 75.9L123.1 76.6L116.0 76.9L108.3 77.1L99.8 77.4L95.4 77.5L91.2 77.5L87.2 77.2L83.5 76.7L79.9 75.8L76.6 74.8L73.4 73.4L70.3 71.9L67.3 70.2L64.3 68.5L61.3 66.7L58.2 64.9L55.1 63.1L51.9 61.5L48.6 59.8L45.2 58.3L41.9 56.8L38.5 55.3L35.2 53.9L31.9 52.5L28.7 51.0L25.6 49.6L22.5 48.3L19.4 46.9L16.3 45.7L13.1 44.7L9.8 43.8L6.4 43.3L2.9 43.5L-0.7 44.0Z"/></svg>
     <ol>
       <li><p><b>16:00</b>Фуршет</p><img src="img/t1.webp?v=df49b655" alt=""></li>
       <li><p><b>17:00</b>Церемония</p><img src="img/t2.webp?v=8f879497" alt=""></li>
@@ -217,7 +206,7 @@ form{max-width:860px}
       <li><p><b>17:40</b>Посадка<br>за столы</p><img src="img/t4.webp?v=e6bf8e2d" alt=""></li>
       <li><p><b>21:00</b>Танцы</p><img src="img/t5.webp?v=c3e33ec7" alt=""></li>
     </ol>
-    <svg class="end" aria-hidden="true"><use href="#heart"/></svg>
+    <svg class="end" viewBox="0 0 60 56" aria-hidden="true"><path d="M30.3 14.3L30.0 13.6L29.6 12.5L29.2 11.1L28.6 9.6L27.9 8.1L27.1 6.6L26.0 5.3L24.8 4.2L23.4 3.5L22.0 2.9L20.5 2.4L18.9 2.1L17.3 2.0L15.6 2.0L14.0 2.3L12.6 2.8L11.2 3.6L9.8 4.6L8.5 5.8L7.3 7.2L6.1 8.8L5.2 10.4L4.4 12.2L3.9 14.0L3.6 16.0L3.6 18.0L3.8 20.1L4.1 22.2L4.6 24.3L5.2 26.4L5.9 28.4L6.8 30.3L7.8 32.2L9.0 34.0L10.4 35.7L11.8 37.4L13.3 39.0L14.8 40.5L16.2 42.0L17.5 43.5L18.9 45.1L20.4 46.7L22.0 48.4L23.7 49.9L25.4 51.1L27.0 52.2L28.4 53.2L29.4 53.8L31.2 52.1L30.5 51.0L29.6 49.7L28.5 48.1L27.2 46.4L25.7 44.7L24.1 43.1L22.6 41.6L21.1 40.1L19.6 38.7L18.1 37.2L16.6 35.7L15.1 34.3L13.7 32.8L12.4 31.4L11.3 29.9L10.4 28.5L9.6 26.9L8.9 25.1L8.2 23.3L7.7 21.4L7.4 19.6L7.1 17.8L7.1 16.1L7.2 14.7L7.6 13.3L8.1 11.9L8.9 10.5L9.8 9.2L10.8 8.0L11.9 7.0L12.9 6.2L13.9 5.6L14.8 5.3L15.9 5.1L17.1 5.1L18.4 5.2L19.7 5.5L20.9 5.9L22.0 6.3L23.0 6.9L23.7 7.5L24.5 8.5L25.4 9.6L26.2 10.9L27.1 12.2L27.8 13.4L28.5 14.4L29.0 15.1Z"/><path d="M29.9 16.3L30.5 15.5L31.2 14.4L32.1 13.1L33.0 11.8L34.0 10.5L34.8 9.2L35.5 8.1L36.2 7.4L37.1 6.8L38.2 6.2L39.4 5.6L40.6 5.2L41.8 4.9L43.0 4.8L44.1 4.9L45.1 5.1L46.3 5.7L47.6 6.5L49.0 7.6L50.4 8.8L51.7 10.2L52.8 11.7L53.6 13.2L54.1 14.5L54.3 15.9L54.4 17.5L54.2 19.3L53.8 21.1L53.2 23.0L52.6 24.9L51.8 26.7L50.9 28.4L50.0 30.0L48.8 31.6L47.5 33.2L46.1 34.7L44.6 36.2L43.1 37.8L41.5 39.3L40.0 40.8L38.4 42.3L36.7 44.0L34.8 45.6L33.0 47.2L31.5 49.0L30.2 50.6L29.1 52.0L28.3 53.1L29.9 54.8L31.0 54.1L32.5 53.2L34.3 52.0L36.2 50.7L38.0 48.9L39.8 47.1L41.5 45.4L43.0 43.7L44.4 42.1L45.9 40.4L47.3 38.8L48.8 37.1L50.2 35.4L51.6 33.6L52.8 31.8L53.8 29.9L54.7 28.0L55.5 26.0L56.2 24.0L56.8 21.9L57.3 19.8L57.5 17.7L57.5 15.7L57.2 13.7L56.6 11.8L55.6 10.0L54.3 8.2L52.9 6.5L51.4 4.9L49.8 3.6L48.2 2.4L46.6 1.6L44.9 1.0L43.1 0.8L41.3 0.9L39.6 1.1L37.9 1.6L36.3 2.2L34.8 2.9L33.4 3.8L32.0 5.0L30.8 6.5L29.9 8.1L29.2 9.9L28.7 11.6L28.3 13.1L28.0 14.3L27.7 15.2Z"/></svg>
   </div>
 </section>
 
@@ -234,15 +223,16 @@ form{max-width:860px}
 <section class="half">
   <h2 class="scr" style="--m:calc(6px - .2em)">Подарки</h2>
   <p>Свои тёплые слова и пожелания приносите в сердцах, а подарки — в конверте.</p>
+  <img class="pic" src="img/gift.svg?v=b662707c" alt="" width="376" height="300" loading="lazy">
 </section>
 <section class="half">
   <h2 class="scr" style="--m:calc(3px - .3em)">Цветы</h2>
   <p>Если вы планировали дарить букет — замените его на один цветок, который вам нравится. В конце вечера мы соберём один красивый букет.</p>
+  <img class="pic big" src="img/bouquet.svg?v=9977234e" alt="" width="368" height="444" loading="lazy">
 </section>
 
 <section class="contacts">
-  <svg class="bow line" aria-hidden="true"><use href="#bow"/></svg>
-  <h2 class="scr">Контакты</h2>
+  <h2 class="scr" style="--m:calc(5px - .5em)">Контакты</h2>
   <p>Пожалуйста, оставьте своих деток в надёжных руках на вечер торжества, так как наша программа и локация не предполагают детской зоны и аниматоров.</p>
   <div class="duo"><div>
   <p>По всем вопросам, связанным с торжеством и сюрпризами, обращайтесь к нашему ведущему</p>
@@ -279,20 +269,9 @@ form{max-width:860px}
 </main>
 
 <footer>
-  <svg class="bow line" aria-hidden="true"><use href="#bow"/></svg>
-  <h2 class="scr">Ждём вас!</h2>
+  <h2 class="scr" style="--m:calc(1px - .1em)">Ждём вас!</h2>
   <div id="timer" role="timer" aria-label="До свадьбы осталось"></div>
-  <svg class="line table" viewBox="0 0 440 270" role="img" aria-label="Накрытый праздничный стол">
-    <path d="M62 150Q50 92 58 84q18-12 38 0 8 10 4 48M66 96v44M78 90v44M89 92v40M378 150q12-58 4-66-18-12-38 0-8 10-4 48M374 96v44M362 90v44M351 92v40M40 262l8-90q2-16 20-18M400 262l-8-90q-2-16-20-18"/>
-    <path class="fill" d="M66 152Q220 120 374 152q12 54 16 88-14 14-28 0-14 16-30 2-14 16-32 2-16 16-34 1-16 16-34 1-18 15-34 0-16 15-34-1-18 14-32-2-16 14-30-2-14 12-26 0-10 12-24-1 6-34 18-88Z"/>
-    <path d="M66 152q154 34 308 0M104 172q-4 36-10 64M160 180q-2 34-6 62M282 180q2 34 6 62M336 172q4 36 10 64"/>
-    <path class="fill" d="M206 146q-12-18-2-32h32q10 14-2 32-14 5-28 0Z"/>
-    <path d="M212 114c-4-20-14-28-22-36M220 114V60M228 114c4-20 14-28 24-38M216 114c-6-14-20-18-34-18M225 114c8-14 20-16 34-16"/>
-    <g class="bl"><use href="#flower" x="174" y="58" width="26" height="26"/><use href="#flower" x="206" y="38" width="30" height="30"/><use href="#flower" x="240" y="56" width="28" height="28"/><use href="#flower" x="164" y="84" width="22" height="22"/><use href="#flower" x="252" y="86" width="22" height="22"/></g>
-    <path d="M136 146V92h9v54M130 148h21M140 90c-6-8 0-14 1-20 6 8 6 14-1 20M295 146V92h9v54M289 148h21M300 90c-6-8 0-14 1-20 6 8 6 14-1 20"/>
-    <path d="M112 112h-20q0 18 10 19t10-19M102 131v18M94 150h16M328 112h20q0 18-10 19t-10-19M338 131v18M330 150h16"/>
-    <ellipse cx="176" cy="157" rx="21" ry="5"/><ellipse cx="264" cy="157" rx="21" ry="5"/>
-  </svg>
+  <img class="table" src="img/table.svg?v=e093054d" alt="Накрытый праздничный стол" width="848" height="568" loading="lazy">
   <p class="date scr">До встречи!</p>
 </footer>
 
@@ -323,33 +302,59 @@ $('maps').addEventListener('click', e => { if (e.target === $('maps') || e.targe
 const GOWN = '<path d="M80 36c-1-9 13-9 12-18-1-8-13-8-14 0M80 36 40 56h80ZM57 56c1 14-2 22-1 32 10 0 16-8 24-12 8 4 14 12 24 12 1-10-2-18-1-32M56 88c2 20 7 32 6 46-5 48-26 98-40 146 20 11 30 1 44 9 16 8 30 4 44-3 12-4 18 4 30-5-14-50-36-99-42-147 0-15 5-28 6-46M62 134q18 7 36 0M70 150c-2 44-12 86-19 126M88 150c4 44 12 86 21 128"/>';
 const SUIT = '<path d="M80 36c-1-9 13-9 12-18-1-8-13-8-14 0M80 36 58 54M80 36l24 18M58 54c-18 6-32 10-38 22-8 34-12 84-14 128l20 3c2-34 5-60 10-84 3 40 2 84-2 122 30 9 62 9 94 0-5-40-6-82-3-122 6 26 8 52 10 84l20-3c-2-46-6-94-14-128-6-12-22-16-37-22M58 54c0 40 10 74 22 100 13-26 23-60 24-100M58 54 44 94l14 6-8 10 30 44 30-44-8-10 14-6-12-40M80 154v94M80 68c-10-9-18-8-17 1s8 8 17-1c9-9 18-8 17 1s-8 8-17-1M42 196h22M98 196h22"/>';
 const slides = $('slides');
-slides.innerHTML = PHOTOS.length
-  ? PHOTOS.map((p, i) => `<img src="photos/${p}" alt="Пример дресс-кода ${i + 1}" loading="lazy">`).join('')
-  : Array.from({ length: 10 }, (_, i) => `<div class="ph"><svg class="line" viewBox="0 0 160 300" aria-hidden="true">${i % 4 < 2 ? GOWN : SUIT}</svg>Здесь будет фото ${i + 1}</div>`).join('');
+const cards = PHOTOS.length
+  ? PHOTOS.map((p, i) => `<img src="photos/${p}" alt="Пример дресс-кода ${i + 1}" loading="lazy">`)
+  : Array.from({ length: 10 }, (_, i) => `<div class="ph"><svg class="line" viewBox="0 0 160 300" aria-hidden="true">${i % 4 < 2 ? GOWN : SUIT}</svg>Здесь будет фото ${i + 1}</div>`);
+// Лента идёт по кругу: слева и справа от основного набора стоят его копии,
+// а когда листание останавливается на копии, лента незаметно переходит на основной набор
+const N = cards.length;
+slides.innerHTML = cards.concat(cards, cards).join('');
 const items = [...slides.children];
+items.forEach((s, i) => { if (i < N || i >= 2 * N) s.setAttribute('aria-hidden', 'true'); });
+const offset = i => { // насколько карточка i смещена от середины ленты
+  const a = items[i].getBoundingClientRect(), b = slides.getBoundingClientRect();
+  return a.left + a.width / 2 - b.left - b.width / 2;
+};
 const current = () => {
-  const mid = slides.scrollLeft + slides.clientWidth / 2;
-  const d = items.map(s => Math.abs(s.offsetLeft - slides.offsetLeft + s.offsetWidth / 2 - mid));
+  const d = items.map((_, i) => Math.abs(offset(i)));
   return d.indexOf(Math.min(...d));
 };
-const show = () => {
-  const i = current();
-  $('pos').textContent = `${i + 1} из ${items.length}`;
-  $('prev').disabled = i === 0;
-  $('next').disabled = i === items.length - 1;
+const center = (i, behavior) => slides.scrollTo({ left: slides.scrollLeft + offset(i), behavior });
+const shift = by => slides.scrollTo({ left: slides.scrollLeft + by * (offset(N) - offset(0)), behavior: 'instant' });
+const home = () => { const i = current(); if (i < N) shift(1); else if (i >= 2 * N) shift(-1); };
+// При открытии сайта: на телефоне по центру второе фото, на компьютере среднее
+const wide = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches;
+let active = N + (wide ? Math.ceil(N / 2) - 1 : 1), idle, touching = false, width = 0;
+const show = () => { $('pos').textContent = `${active % N + 1} из ${N}`; };
+const settle = () => {
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    if (touching) return;
+    home();
+    active = current();
+    show();
+  }, 160);
 };
-const go = (step, behavior = 'auto') => {
-  const s = items[Math.max(0, Math.min(items.length - 1, current() + step))];
-  slides.scrollTo({ left: s.offsetLeft - slides.offsetLeft - (slides.clientWidth - s.offsetWidth) / 2, behavior });
+const go = step => {
+  let i = current() + step;
+  if (i < 1 || i > 3 * N - 2) { home(); i = current() + step; }
+  center(i, 'auto');
 };
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
-slides.addEventListener('scroll', show, { passive: true });
+slides.addEventListener('scroll', () => { active = current(); show(); settle(); }, { passive: true });
+slides.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+for (const e of ['touchend', 'touchcancel']) slides.addEventListener(e, () => { touching = false; settle(); }, { passive: true });
 slides.addEventListener('keydown', e => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (step) { e.preventDefault(); go(step); }
 });
-go(1, 'instant'); // при открытии сайта по центру второе фото
+// Держим то же фото по центру, когда меняется ширина окна
+new ResizeObserver(() => {
+  if (slides.clientWidth === width) return;
+  width = slides.clientWidth;
+  center(active, 'instant');
+}).observe(slides);
 show();
 
 // Таймер
